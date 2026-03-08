@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════
+   VOIDFRAME — Brutalist × Cybersigil Tokens
+   ════════════════════════════════════════════ */
+
+@theme inline {
+  --color-bg-primary: #0a0a0a;
+  --color-surface: #111111;
+  --color-border: #222222;
+  --color-border-hard: #ffffff;
+  --color-text-primary: #f0f0f0;
+  --color-text-muted: #555555;
+  --color-accent: #c8ff00;
+
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+/* ── Base Reset ──────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Input Reset ─────────────────────────── */
+
+input {
+  background: transparent;
+  border: 2px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  padding: 0.75rem 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus {
+  border-color: var(--color-border-hard);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Skeleton Loader ─────────────────────── */
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.skeleton {
+  background: var(--color-border);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Scrollbar ───────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Horizontal Scroll Container ─────────── */
+
+.scroll-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.scroll-row > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
