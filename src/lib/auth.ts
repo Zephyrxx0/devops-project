@@ -30,7 +30,8 @@ export async function loginUser(username: string, password: string) {
     return { success: true, username: user.username };
 }
 
-export async function signupUser(username: string, password: string) {
+export async function signupUser(payload: Record<string, string>) {
+    const { username, password, ...rest } = payload;
     const users = await getUsers();
     const exists = users.find((u: any) => u.username === username);
 
@@ -42,6 +43,7 @@ export async function signupUser(username: string, password: string) {
         id: users.length > 0 ? Math.max(...users.map((u: any) => u.id)) + 1 : 1,
         username,
         password,
+        ...rest
     };
 
     users.push(newUser);
